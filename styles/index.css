@@ -36,28 +36,11 @@ body {
     text-align: center;
     flex-grow: 1; /* Чтобы заголовок занимал доступное пространство */
 }
-.header .login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 0.8em;
-    margin-left: -50px; /* Сдвигаем форму левее */
-}
-.header .login-form input {
-    border: 1px solid #ccc;
-    padding: 3px;
-    width: 100px; /* Уменьшил ширину полей */
-    box-sizing: border-box;
-}
-.header .login-form button {
-    background-color: #e6e6e6; /* Светло-серебряный */
-    color: black; /* Черный текст */
-    border: 1px solid black; /* Черная обводка */
-    padding: 3px 8px;
-    cursor: pointer;
-    width: 50px; /* Половина ширины поля (100px / 2) */
-    align-self: flex-start; /* Выравнивание по левому краю */
-}
+.auth-actions { display: flex; gap: 8px; }
+.btn-auth { display: inline-block; padding: 6px 10px; border: 1px solid #333; border-radius: 4px; text-decoration: none; color: #333; background: #fff; font-size: 14px; }
+.btn-auth:hover { background: #f7f7f7; }
+.btn-auth--primary { background: #333; color: #fff; border-color: #333; }
+.btn-auth--primary:hover { background: #000; }
 
 /* Меню навигации */
 .nav-menu {

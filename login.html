@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Жемчуг</title>
+    <link rel="stylesheet" href="styles/index1.css">
+    <style>
+        .auth-page { display: flex; justify-content: center; align-items: center; padding: 30px 16px; }
+        .auth-card { width: 100%; max-width: 420px; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; }
+        .auth-card h1 { margin: 0 0 16px 0; color: #ff9900; font-size: 24px; border-bottom: 2px solid #ff9900; padding-bottom: 6px; }
+        .auth-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+        .auth-field label { font-size: 14px; color: #333; }
+        .auth-field input { padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        .auth-actions-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+        .btn { display: inline-block; padding: 8px 14px; border-radius: 4px; text-decoration: none; font-size: 14px; }
+        .btn-primary { background: #333; color: #fff; border: 1px solid #333; }
+        .btn-outline { background: #fff; color: #333; border: 1px solid #333; }
+    </style>
+    <link rel="icon" href="Images/2025-09-18_17-55-14.png">
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <img src="Images/2025-09-18_17-55-14.png" alt="Логотип">
+        </div>
+        <div class="site-name">СТОМАТОЛОГИЧЕСКАЯ КЛИНИКА ЖЕМЧУГ</div>
+        <div class="auth-actions">
+            <a class="btn-auth" href="login.html">Войти</a>
+            <a class="btn-auth btn-auth--primary" href="register.html">Регистрация</a>
+        </div>
+    </div>
+
+    <div class="nav-main">
+        <a href="index.html#">Главная</a>
+        <a href="index1.html#">О нас</a>
+        <div class="menu-item has-submenu">
+            <a href="#" onclick="return false">Каталог услуг</a>
+            <div class="submenu">
+                <a href="health.html">Здоровье и лечение</a>
+                <a href="restoration.html">Восстановление и протезирование</a>
+                <a href="beauty.html">Красота и выравнивание</a>
+            </div>
+        </div>
+        <a href="index3.html#">Контакты</a>
+    </div>
+
+    <div class="container">
+        <div class="content">
+            <div class="auth-page">
+                <div class="auth-card">
+                    <h1>Вход</h1>
+                    <form>
+                        <div class="auth-field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="auth-field">
+                            <label for="password">Пароль</label>
+                            <input type="password" id="password" name="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="auth-actions-row">
+                            <button type="submit" class="btn btn-primary">Войти</button>
+                            <a class="btn btn-outline" href="register.html">Создать аккаунт</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 «Жемчуг». Все права защищены.
+    </div>
+
+</body>
+</html>
+
+

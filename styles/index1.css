@@ -18,6 +18,12 @@ body {
     color: white;
 }
 
+.auth-actions { display: flex; gap: 8px; }
+.btn-auth { display: inline-block; padding: 6px 10px; border: 1px solid #333; border-radius: 4px; text-decoration: none; color: #333; background: #fff; font-size: 14px; }
+.btn-auth:hover { background: #f7f7f7; }
+.btn-auth--primary { background: #333; color: #fff; border-color: #333; }
+.btn-auth--primary:hover { background: #000; }
+
 .header .logo {
     font-size: 24px;
     font-weight: bold;
