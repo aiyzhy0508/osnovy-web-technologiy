@@ -1,0 +1,217 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    color: #333; /* Основной цвет текста */
+}
+.container {
+    width: 100%;
+    margin: 0;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 0; /* Убрал отступы, чтобы контролировать их внутри блоков */
+}
+
+/* Шапка */
+.header {
+    background-color: #ffa500; /* Оранжевый */
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header .logo {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+.header .logo img {
+    max-height: 40px;
+    vertical-align: middle;
+}
+.header .site-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    flex-grow: 1; /* Чтобы заголовок занимал доступное пространство */
+}
+.header .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.8em;
+    margin-left: -50px; /* Сдвигаем форму левее */
+}
+.header .login-form input {
+    border: 1px solid #ccc;
+    padding: 3px;
+    width: 100px; /* Уменьшил ширину полей */
+    box-sizing: border-box;
+}
+.header .login-form button {
+    background-color: #e6e6e6; /* Светло-серебряный */
+    color: black; /* Черный текст */
+    border: 1px solid black; /* Черная обводка */
+    padding: 3px 8px;
+    cursor: pointer;
+    width: 50px; /* Половина ширины поля (100px / 2) */
+    align-self: flex-start; /* Выравнивание по левому краю */
+}
+
+/* Меню навигации */
+.nav-menu {
+    background-color: #ddd; /* Светло-серый */
+    display: flex;
+    justify-content: space-around;
+    padding: 5px 0;
+    border-bottom: 1px solid #ccc; /* Тонкая линия */
+}
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    padding: 5px 15px;
+    font-size: 0.9em;
+}
+.nav-menu a:hover {
+    background-color: #c0c0c0;
+}
+
+/* Подменю для "Каталог услуг" */
+.nav-menu {
+    position: relative;
+    gap: 0;
+}
+.nav-menu .menu-item {
+    position: relative;
+}
+.nav-menu .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    min-width: 240px;
+    z-index: 1000;
+}
+.nav-menu .submenu a {
+    display: block;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+.nav-menu .submenu a:hover {
+    background: #eee;
+}
+.nav-menu .menu-item:hover .submenu {
+    display: block;
+}
+
+/* Основной контент */
+.main-content {
+    display: flex;
+}
+
+/* Левая панель */
+.left-sidebar {
+    width: 200px;
+    padding: 20px;
+    background-color: #eee; /* Очень светло-серый */
+    border-right: 1px solid #ccc;
+    box-sizing: border-box; /* Учитываем padding в ширине */
+}
+.left-sidebar a {
+    display: block;
+    color: #00f; /* Синий */
+    text-decoration: underline;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+.left-sidebar a:hover {
+    color: #00a;
+}
+
+/* Центральная область контента */
+.content-area {
+    flex-grow: 1;
+    padding: 20px;
+    line-height: 1.6;
+}
+.content-area h2 {
+    color: #8b0000; /* Темно-красный */
+    margin-top: 0;
+    border-bottom: 1px solid #8b0000; /* Красная линия под заголовком */
+    padding-bottom: 5px;
+    font-size: 1.8em;
+}
+.content-area p {
+    margin-bottom: 1em;
+    color: #333;
+}
+.content-area p:first-of-type,
+.content-area p:nth-of-type(2) {
+    margin-right: 170px; /* Отступ справа для картинки + небольшое расстояние */
+}
+.content-area img {
+    float: right;
+    margin-left: 15px;
+    margin-bottom: 10px;
+    margin-top: 0;
+    width: 150px; /* Размер изображения */
+    height: auto;
+}
+
+/* Таблица */
+.content-area table {
+    width: 80%; /* Увеличили ширину таблицы для уменьшения переноса строк */
+    border-collapse: separate;
+    border-spacing: 3px; /* Расстояние между ячейками */
+    margin: 20px 0;
+    background-color: #fff; /* Белый фон таблицы */
+    border: 1px solid #999; /* Тонкая серая обводка вокруг таблицы */
+}
+.content-area table caption {
+    text-align: left;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.content-area table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+    background-color: #fff; /* Белый цвет ячеек */
+    word-wrap: break-word; /* Перенос длинных слов */
+    overflow-wrap: anywhere; /* Современный перенос для очень длинных слов */
+    hyphens: auto; /* Перенос по слогам, если поддерживается */
+}
+.content-area table tr:nth-child(1) td,
+.content-area table tr:nth-child(4) td { /* Первая и четвертая строки */
+    font-weight: bold;
+    background-color: #fff; /* Белый фон для "общая строка" */
+}
+
+/* Списки */
+.content-area ul, .content-area ol {
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+.note {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 30px;
+    padding-top: 10px;
+}
+
+/* Футер */
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+

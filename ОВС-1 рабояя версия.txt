@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клиника Жемчуг</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            color: #333; /* Основной цвет текста */
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 0; /* Убрал отступы, чтобы контролировать их внутри блоков */
+        }
+
+        /* Шапка */
+        .header {
+            background-color: #ffa500; /* Оранжевый */
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header .logo {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .header .site-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            flex-grow: 1; /* Чтобы заголовок занимал доступное пространство */
+        }
+        .header .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 0.8em;
+        }
+        .header .login-form input {
+            border: 1px solid #ccc;
+            padding: 3px;
+            width: 100px; /* Уменьшил ширину полей */
+            box-sizing: border-box;
+        }
+        .header .login-form button {
+            background-color: #a0a0a0; /* Серый */
+            color: white;
+            border: none;
+            padding: 3px 8px;
+            cursor: pointer;
+            width: fit-content;
+            align-self: flex-end; /* Кнопка прижимается к правому краю */
+        }
+
+        /* Меню навигации */
+        .nav-menu {
+            background-color: #ddd; /* Светло-серый */
+            display: flex;
+            justify-content: space-around;
+            padding: 5px 0;
+            border-bottom: 1px solid #ccc; /* Тонкая линия */
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            padding: 5px 15px;
+            font-size: 0.9em;
+        }
+        .nav-menu a:hover {
+            background-color: #c0c0c0;
+        }
+
+        /* Основной контент */
+        .main-content {
+            display: flex;
+        }
+
+        /* Левая панель */
+        .left-sidebar {
+            width: 200px;
+            padding: 20px;
+            background-color: #eee; /* Очень светло-серый */
+            border-right: 1px solid #ccc;
+            box-sizing: border-box; /* Учитываем padding в ширине */
+        }
+        .left-sidebar a {
+            display: block;
+            color: #00f; /* Синий */
+            text-decoration: underline;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        .left-sidebar a:hover {
+            color: #00a;
+        }
+
+        /* Центральная область контента */
+        .content-area {
+            flex-grow: 1;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .content-area h2 {
+            color: #8b0000; /* Темно-красный */
+            margin-top: 0;
+            border-bottom: 1px solid #8b0000; /* Красная линия под заголовком */
+            padding-bottom: 5px;
+            font-size: 1.8em;
+        }
+        .content-area p {
+            margin-bottom: 1em;
+            color: #333;
+        }
+        .content-area img {
+            float: right;
+            margin-left: 15px;
+            margin-bottom: 10px;
+            width: 150px; /* Размер изображения */
+            height: auto;
+            border: 1px solid #ccc; /* Рамка вокруг изображения */
+            padding: 3px;
+            box-sizing: border-box;
+        }
+
+        /* Таблица */
+        .content-area table {
+            width: 40%; /* Ширина таблицы */
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #ffffcc; /* Светло-желтый фон таблицы */
+            border: 1px solid #ccc;
+        }
+        .content-area table caption {
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .content-area table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        .content-area table tr:nth-child(1) td,
+        .content-area table tr:nth-child(4) td { /* Первая и четвертая строки */
+            font-weight: bold;
+            background-color: #f0f0f0; /* Серый фон для "общая строка" */
+        }
+
+        /* Списки */
+        .content-area ul, .content-area ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        .content-area ul li {
+            list-style-type: square; /* Квадратные маркеры */
+        }
+        .content-area ul li ul {
+            list-style-type: disc; /* Круглые маркеры */
+        }
+        .content-area ol li {
+            list-style-type: lower-roman; /* Римские цифры */
+        }
+        .content-area ol li ol {
+            list-style-type: lower-alpha; /* Буквы */
+        }
+        /* Вложенные списки */
+        .content-area .multilevel-list > ul {
+            list-style-type: circle; /* Круг для первого уровня */
+        }
+        .content-area .multilevel-list > ul > li > ul {
+            list-style-type: square; /* Квадрат для второго уровня */
+        }
+        .content-area .multilevel-list > ul > li > ul > li > ul {
+            list-style-type: disc; /* Точка для третьего уровня */
+        }
+
+        .note {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 30px;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <div class="logo">ЛОГОТИП</div>
+            <div class="site-title">ЖЕМЧУГ</div>
+            <form class="login-form">
+                <label for="login">логин</label>
+                <input type="text" id="login" name="login" value="логин">
+                <label for="password">.......</label>
+                <input type="password" id="password" name="password" value="pass">
+                <button type="submit">войти</button>
+            </form>
+        </div>
+
+        <!-- Меню навигации -->
+        <div class="nav-menu">
+            <a href="#">раздел 1</a>
+            <a href="#">раздел 2</a>
+            <a href="#">раздел 3</a>
+            <a href="#">раздел 4</a>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="main-content">
+            <!-- Левая панель -->
+            <div class="left-sidebar">
+                <a href="#">Страница 1</a>
+                <a href="#">Страница 2</a>
+                <a href="#">Страница 3</a>
+                <a href="#">Страница 4</a>
+            </div>
+
+            <!-- Центральная область контента -->
+            <div class="content-area">
+                <h2>ЗАДАНИЕ 2</h2>
+
+                <p>Создать html-код, воспроизводящий данный макет. Ссылки из верхнего и бокового меню должны вести на <br>существующие страницы. Содержание страниц произвольно, но структура должна повторять макет.</p>
+                <p>Страницы должны содержать несколько абзацев произвольного текста. Использовать теги p, br, h2. Использовать 2-3 цвета, <b>жирное</b> и <i>курсивное</i> начертание и вставку рисунков.</p>
+
+                <img src="https://i.imgur.com/example.png" alt="Мужчина в очках">
+                <!-- Замените "https://i.imgur.com/example.png" на реальный URL вашего изображения, если хотите его отобразить. В противном случае, будет просто пустое место с рамкой. -->
+
+                <p>Сделать таблицу:</p>
+                <table>
+                    <caption>Создать таблицу:</caption>
+                    <tr>
+                        <td>общая строка</td>
+                        <td>текст</td>
+                        <td>текст</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>текст</td>
+                        <td>текст</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>текст</td>
+                        <td>текст</td>
+                    </tr>
+                    <tr>
+                        <td>общая строка</td>
+                        <td>текст</td>
+                        <td>текст</td>
+                    </tr>
+                </table>
+
+                <p>Создать списки:</p>
+                <ul>
+                    <li>маркированный 1</li>
+                    <li>маркированный 2</li>
+                    <li>маркированный 3</li>
+                </ul>
+
+                <ol>
+                    <li>нумерованный 1</li>
+                    <li>нумерованный 2</li>
+                    <li>нумерованный 3</li>
+                </ol>
+
+                <div class="multilevel-list">
+                    <ul>
+                        <li>многоуровневый 1</li>
+                        <li>многоуровневый 2
+                            <ul>
+                                <li>многоуровневый 1a</li>
+                                <li>многоуровневый 1b</li>
+                            </ul>
+                        </li>
+                        <li>многоуровневый 3</li>
+                    </ul>
+                </div>
+
+                <p class="note">Для изменения типа маркеров и нумерации используйте атрибут type и его значения "1", "I", "i", "А", "а" для нумерованного списка и "disc", "circle", "square" для маркированного.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
