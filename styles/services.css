@@ -50,3 +50,8 @@
 }
 
 
+/* Search bar for service grids */
+.search-bar { margin: 8px 0 10px 0; }
+.search-bar input { width: 100%; max-width: 420px; padding: 8px 10px; border: 1px solid #bbb; border-radius: 4px; font-size: 14px; }
+
+

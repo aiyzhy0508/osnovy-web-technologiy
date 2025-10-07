@@ -36,6 +36,9 @@
     <div class="container">
         <div class="content">
             <h1>Услуги и цены</h1>
+            <div class="search-bar">
+                <input type="text" id="serviceSearch" placeholder="Поиск по услугам...">
+            </div>
             <table>
                 <thead>
                     <tr>
@@ -73,5 +76,23 @@
 
 </body>
 </html>
+
+<script>
+// Фильтрация таблицы услуг по вводу в поиске
+(function() {
+    var input = document.getElementById('serviceSearch');
+    if (!input) return;
+    input.addEventListener('input', function() {
+        var q = input.value.trim().toLowerCase();
+        var tbody = document.querySelector('table tbody');
+        if (!tbody) return;
+        var rows = tbody.querySelectorAll('tr');
+        rows.forEach(function(row) {
+            var text = row.innerText.toLowerCase();
+            row.style.display = text.indexOf(q) !== -1 ? '' : 'none';
+        });
+    });
+})();
+</script>
 
 
